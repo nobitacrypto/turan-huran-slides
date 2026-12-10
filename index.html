@@ -1,0 +1,3791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>「突然」與「忽然」— 越南籍華語學習者之學習困難與教學建議｜黎氏娥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Ceramic & Sunlit Architectural Studio Palette */
+      --bg-canvas: #eef3f9;
+      --bg-stage: #f8fafd;
+      --surface: #ffffff;
+      --surface-soft: #f1f5fb;
+      --ink: #132238;
+      --ink-muted: #52637a;
+      --ink-subtle: #8293a9;
+      --border: rgba(19, 34, 56, 0.09);
+
+      /* Semantic Color System */
+      --turan: #2563eb;         /* 突然 — Cobalt Ceramic (4-slot versatile) */
+      --turan-deep: #1d4ed8;
+      --turan-side: #1e40af;
+      --turan-soft: #eff6ff;
+      --turan-border: rgba(37, 99, 235, 0.24);
+
+      --huran: #0d9488;         /* 忽然 — Celadon Jade (adverb specialist) */
+      --huran-deep: #0f766e;
+      --huran-side: #115e59;
+      --huran-soft: #f0fdfa;
+      --huran-border: rgba(13, 148, 136, 0.26);
+
+      --viet: #d97706;          /* 越南語 / 陽光 / 語義 — Sunlit Amber */
+      --viet-deep: #b45309;
+      --viet-soft: #fffbeb;
+      --viet-border: rgba(217, 119, 6, 0.28);
+
+      --err: #e11d48;           /* 不可用 / 錯誤 — Crisp Coral */
+      --err-soft: #fff1f2;
+      --err-border: rgba(225, 29, 72, 0.26);
+
+      --ok: #059669;
+      --ok-soft: #ecfdf5;
+
+      /* Typography */
+      --font-sans: 'Noto Sans TC', 'Be Vietnam Pro', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-serif: 'Noto Serif TC', 'Noto Sans TC', serif;
+
+      /* Shadows */
+      --shadow-sm: 0 4px 12px rgba(19, 34, 56, 0.06);
+      --shadow-md: 0 14px 34px rgba(19, 34, 56, 0.09), 0 3px 8px rgba(19, 34, 56, 0.04);
+      --shadow-lg: 0 26px 60px rgba(19, 34, 56, 0.13), 0 8px 20px rgba(19, 34, 56, 0.06);
+
+      /* Easing */
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 15%, #f7faff 0%, #e7eff8 55%, #dce6f3 100%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    /* Viewport & Lightweight Responsive Stage */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    #camera-rig {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+    }
+
+    #deck-frame {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      border-radius: 26px;
+      background: linear-gradient(155deg, #ffffff 0%, #f6faff 60%, #eff5fd 100%);
+      box-shadow:
+        0 24px 54px rgba(19, 34, 56, 0.12),
+        0 6px 16px rgba(19, 34, 56, 0.06),
+        0 0 0 1px rgba(19, 34, 56, 0.07);
+      overflow: hidden;
+    }
+
+    /* Subtle architectural grid floor texture inside deck */
+    #deck-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Progress Hairline */
+    #progress-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(19, 34, 56, 0.05);
+      z-index: 40;
+    }
+    #progress-fill {
+      height: 100%;
+      width: 9%;
+      background: linear-gradient(90deg, var(--turan), var(--huran), var(--viet));
+      border-radius: 0 4px 4px 0;
+      transition: width 0.42s var(--ease-out);
+    }
+
+    /* Slides — GPU-only composited transitions, zero cost when hidden */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 42px 58px 66px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      contain: layout style paint;
+      transform: translate3d(38px, 0, 0) scale(0.985);
+      transition:
+        opacity 0.36s var(--ease-out),
+        transform 0.42s var(--ease-out),
+        visibility 0.36s;
+      z-index: 1;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(-38px, 0, 0) scale(0.985);
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+      z-index: 10;
+    }
+
+    /* Pause ALL animations inside inactive slides for locked 60 FPS */
+    .slide:not(.active),
+    .slide:not(.active) * {
+      animation-play-state: paused !important;
+    }
+
+    /* Flat 2D Projector Mode toggle */
+    body.flat-mode .tile-3d.cobalt,
+    body.flat-mode .tile-3d.jade,
+    body.flat-mode .method-prism,
+    body.flat-mode .voice-card,
+    body.flat-mode .iso-plane {
+      transform: none !important;
+      animation: none !important;
+    }
+
+    /* Slide Header */
+    .slide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .head-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--turan-deep);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .chapter-chip.jade {
+      background: rgba(13, 148, 136, 0.1);
+      color: var(--huran-deep);
+    }
+
+    .chapter-chip.amber {
+      background: rgba(217, 119, 6, 0.11);
+      color: var(--viet-deep);
+    }
+
+    .chapter-chip .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .slide-title {
+      font-size: 33px;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .slide-num-badge {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-subtle);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Inline Semantic Tokens */
+    .tok-tu {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9px;
+      background: var(--turan);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--turan-side);
+      margin: 0 2px;
+    }
+    .tok-hu {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9px;
+      background: var(--huran);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--huran-side);
+      margin: 0 2px;
+    }
+    .tok-vi {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9px;
+      background: var(--viet-soft);
+      color: var(--viet-deep);
+      border: 1.5px solid var(--viet-border);
+      font-weight: 700;
+      font-family: 'Be Vietnam Pro', var(--font-sans);
+      margin: 0 2px;
+    }
+    .tok-err {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9px;
+      background: var(--err-soft);
+      color: var(--err);
+      border: 1.5px solid var(--err-border);
+      font-weight: 800;
+      text-decoration: line-through;
+      margin: 0 2px;
+    }
+
+    /* Generic Step Reveal System */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+      transition: opacity 0.52s var(--ease-out), transform 0.62s var(--ease-out);
+      pointer-events: none;
+    }
+    .reveal.shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* =======================================================
+       SLIDE 1: 3D CERAMIC CHARACTER DIORAMA COVER
+       ======================================================= */
+    .s1-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    .s1-stage-3d {
+      position: relative;
+      width: 780px;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 66px;
+      perspective: 1100px;
+      transform-style: preserve-3d;
+      margin-bottom: 24px;
+    }
+
+    /* Isometric studio floor plinth */
+    .s1-plinth {
+      position: absolute;
+      bottom: 6px;
+      width: 680px;
+      height: 150px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #ffffff 0%, #e4edf9 100%);
+      border: 1.5px solid rgba(37, 99, 235, 0.14);
+      transform: rotateX(68deg) translateZ(-36px);
+      box-shadow:
+        0 26px 50px rgba(19, 34, 56, 0.12),
+        inset 0 2px 12px rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+    }
+
+    /* 3D Extruded Tile */
+    .tile-3d {
+      position: relative;
+      width: 246px;
+      height: 146px;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      transition: transform 0.5s var(--ease-spring);
+    }
+
+    .tile-3d.cobalt {
+      background: linear-gradient(145deg, #3b82f6 0%, #2563eb 55%, #1d4ed8 100%);
+      transform: rotateX(12deg) rotateY(14deg) translateZ(26px);
+      box-shadow:
+        -1px 1px 0 #1e40af,
+        -2px 3px 0 #1e40af,
+        -3px 5px 0 #1e40af,
+        -5px 8px 0 #1e3a8a,
+        -7px 11px 0 #1e3a8a,
+        -9px 14px 0 #172554,
+        -18px 34px 44px rgba(37, 99, 235, 0.34);
+      animation: floatCobalt 5.2s ease-in-out infinite;
+    }
+
+    .tile-3d.jade {
+      background: linear-gradient(145deg, #14b8a6 0%, #0d9488 55%, #0f766e 100%);
+      transform: rotateX(12deg) rotateY(-14deg) translateZ(26px);
+      box-shadow:
+        1px 1px 0 #115e59,
+        2px 3px 0 #115e59,
+        3px 5px 0 #115e59,
+        5px 8px 0 #134e4a,
+        7px 11px 0 #134e4a,
+        9px 14px 0 #042f2e,
+        18px 34px 44px rgba(13, 148, 136, 0.32);
+      animation: floatJade 5.2s ease-in-out infinite;
+    }
+
+    .tile-3d:hover {
+      filter: brightness(1.06);
+    }
+
+    .tile-3d::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+    }
+
+    .tile-char {
+      font-family: var(--font-serif);
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .tile-sub {
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .s1-vs-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff8eb, #fde68a);
+      border: 2.5px solid #f59e0b;
+      color: #b45309;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.25);
+      z-index: 4;
+      animation: pulseOrb 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatCobalt {
+      0%, 100% { transform: rotateX(12deg) rotateY(14deg) translateY(0px); }
+      50% { transform: rotateX(14deg) rotateY(10deg) translateY(-10px); }
+    }
+    @keyframes floatJade {
+      0%, 100% { transform: rotateX(12deg) rotateY(-14deg) translateY(-6px); }
+      50% { transform: rotateX(14deg) rotateY(-10deg) translateY(5px); }
+    }
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .s1-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--turan-deep);
+      margin-bottom: 14px;
+    }
+
+    .s1-title {
+      font-size: 40px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.28;
+      color: var(--ink);
+      max-width: 980px;
+      letter-spacing: -0.01em;
+    }
+
+    .s1-meta-bar {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      padding: 10px 26px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .s1-meta-bar strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .s1-meta-sep {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--viet);
+    }
+
+    .s1-hint {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--ink-subtle);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid rgba(19, 34, 56, 0.16);
+      box-shadow: 0 2px 0 rgba(19, 34, 56, 0.1);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* =======================================================
+       SLIDE 2: LIVING 3D WEATHER DIORAMA WITH CINEMATIC CAMERA PAN
+       ======================================================= */
+    .s2-grid {
+      flex: 1;
+      display: grid;
+      grid-template-rows: 292px 1fr auto;
+      gap: 16px;
+    }
+
+    .weather-stage {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffdf7 0%, #f1f6fc 100%);
+      border: 2px solid rgba(37, 99, 235, 0.14);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: border-color 0.8s var(--ease-out), box-shadow 0.8s;
+    }
+
+    .weather-stage.storm {
+      border-color: rgba(37, 99, 235, 0.34);
+      box-shadow: 0 22px 46px rgba(30, 58, 138, 0.16);
+    }
+
+    .weather-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 54%;
+      /* Step 0: GPU-only zoom focused on the sunny left park bench */
+      transform: scale(1.42) translate3d(13%, 3%, 0);
+      transition: transform 0.95s var(--ease-out);
+      will-change: transform;
+    }
+
+    .weather-stage.storm .weather-photo {
+      /* Step 1+: Smooth GPU pull-back revealing the full 3D storm & cobalt umbrella */
+      transform: scale(1.02) translate3d(0, -1%, 0);
+    }
+
+    .sun-shimmer {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 22% 24%, rgba(254, 240, 138, 0.36) 0%, rgba(254, 240, 138, 0) 56%);
+      pointer-events: none;
+      transition: opacity 0.7s var(--ease-out);
+      z-index: 3;
+    }
+    .weather-stage.storm .sun-shimmer { opacity: 0; }
+
+    .weather-pill {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      color: #b45309;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      z-index: 6;
+      transition: background 0.4s var(--ease-out), color 0.4s;
+    }
+    .weather-stage.storm .weather-pill {
+      background: rgba(19, 34, 56, 0.92);
+      color: #7dd3fc;
+      border-color: rgba(125, 211, 252, 0.42);
+    }
+
+    .weather-cam-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      z-index: 6;
+    }
+
+    /* Live Rain Overlay — only animates when Slide 2 is active AND storm is ON */
+    .rain-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s 0.2s;
+      z-index: 5;
+    }
+    .weather-stage.storm .rain-layer { opacity: 1; }
+
+    .raindrop {
+      position: absolute;
+      width: 2.5px;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0) 0%, rgba(37, 99, 235, 0.68) 100%);
+      border-radius: 4px;
+      transform: translate3d(0, -24px, 0) rotate(10deg);
+      animation: fallRain 0.9s linear infinite;
+      animation-play-state: paused;
+    }
+    .slide.active .weather-stage.storm .raindrop {
+      animation-play-state: running;
+    }
+    @keyframes fallRain {
+      0% { transform: translate3d(0, -24px, 0) rotate(10deg); opacity: 0; }
+      22% { opacity: 0.85; }
+      100% { transform: translate3d(-32px, 240px, 0) rotate(10deg); opacity: 0; }
+    }
+
+    .s2-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .s2-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px 26px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .s2-card.good {
+      border-color: rgba(5, 150, 105, 0.3);
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .s2-card.split {
+      border-color: rgba(225, 29, 72, 0.28);
+      background: linear-gradient(145deg, #ffffff 0%, #fff1f2 100%);
+    }
+
+    .s2-sentence {
+      font-size: 25px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .s2-tag {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .bounce-reject {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      animation: none;
+    }
+    .reveal.shown .bounce-reject {
+      animation: rejectShake 0.75s 0.35s var(--ease-out);
+    }
+    @keyframes rejectShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px) rotate(-3deg); }
+      45% { transform: translateX(9px) rotate(3deg); }
+      70% { transform: translateX(-5px); }
+    }
+
+    .s2-core-banner {
+      background: linear-gradient(95deg, #132238 0%, #1e3a5f 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 15px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-md);
+    }
+
+    .s2-core-banner .q-badge {
+      background: #f59e0b;
+      color: #132238;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .s2-core-banner .q-text {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    /* =======================================================
+       SLIDE 3: RESEARCH QUESTIONS & 3D METHOD PRISMS
+       ======================================================= */
+    .s3-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .s3-col-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s3-q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .s3-q-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s;
+    }
+    .s3-q-item:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-num-cube {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 6px 0 rgba(0,0,0,0.16);
+    }
+    .q-num-cube.c1 { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
+    .q-num-cube.c2 { background: linear-gradient(145deg, #f59e0b, #d97706); }
+    .q-num-cube.c3 { background: linear-gradient(145deg, #14b8a6, #0f766e); }
+
+    .q-body h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .q-body p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    /* 3D Method Cards Stack */
+    .s3-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      perspective: 900px;
+    }
+
+    .method-prism {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px 22px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-md);
+      transform: rotateY(-6deg) rotateX(3deg);
+      transition: transform 0.45s var(--ease-spring), border-color 0.3s;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .method-prism:hover {
+      transform: rotateY(0deg) rotateX(0deg) translateZ(12px);
+      border-color: var(--turan-border);
+    }
+
+    .m-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .m-icon.blue { background: var(--turan-soft); }
+    .m-icon.amber { background: var(--viet-soft); }
+    .m-icon.jade { background: var(--huran-soft); }
+
+    .method-prism h4 {
+      font-size: 18.5px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .method-prism p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .lit-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .lit-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .s3-flow-strip {
+      margin-top: 16px;
+      background: linear-gradient(90deg, var(--turan-soft), #fff, var(--huran-soft));
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .flow-arrow { color: var(--viet); font-size: 20px; }
+
+    /* =======================================================
+       SLIDE 4: SHARED MEANING — 3D STUDY DESK & PHONE DIORAMA
+       ======================================================= */
+    .s4-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .phone-diorama {
+      height: 440px;
+      border-radius: 28px;
+      background: #eaf1f8;
+      border: 2px solid rgba(37, 99, 235, 0.16);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transform: scale(1.03);
+      transition: transform 0.75s var(--ease-out);
+    }
+    .slide.active .phone-photo {
+      transform: scale(1);
+    }
+
+    .phone-pulse-anchor {
+      position: absolute;
+      right: 22%;
+      top: 24%;
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .wave-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px solid rgba(245, 158, 11, 0.75);
+      width: 66px;
+      height: 66px;
+      opacity: 0;
+      animation: rippleRing 2.2s ease-out infinite;
+    }
+    .wave-ring:nth-child(2) { animation-delay: 0.75s; }
+    .wave-ring:nth-child(3) { animation-delay: 1.5s; }
+
+    @keyframes rippleRing {
+      0% { transform: scale(0.7); opacity: 0.85; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+
+    .scene-caption-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      z-index: 4;
+    }
+
+    .diorama-traits {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 4;
+      width: max-content;
+    }
+    .trait-chip {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .s4-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .twin-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 22px 26px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .twin-card.tu { border-left: 7px solid var(--turan); }
+    .twin-card.hu { border-left: 7px solid var(--huran); }
+
+    .twin-sentence {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .ok-stamp {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 2px solid rgba(5, 150, 105, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .twin-eq {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .s4-rule-box {
+      margin-top: 4px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid rgba(217, 119, 6, 0.32);
+      border-radius: 20px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s4-rule-box .bulb {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .s4-rule-box p {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    /* =======================================================
+       SLIDE 5: HERO 3D GRAMMAR SLOT PUZZLE BOARD
+       ======================================================= */
+    .s5-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .s5-legends {
+      display: flex;
+      gap: 14px;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .legend-pill.tu { border-color: var(--turan-border); color: var(--turan-deep); background: var(--turan-soft); }
+    .legend-pill.hu { border-color: var(--huran-border); color: var(--huran-deep); background: var(--huran-soft); }
+
+    .s5-mode-btns {
+      display: flex;
+      gap: 8px;
+      background: rgba(19, 34, 56, 0.06);
+      padding: 5px;
+      border-radius: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 15px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .mode-btn.tu.active { background: var(--turan); color: #fff; }
+    .mode-btn.hu.active { background: var(--huran); color: #fff; }
+
+    /* 3D Tilted Slot Board */
+    .slot-board-wrap {
+      perspective: 1400px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slot-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      transform: rotateX(7deg);
+      transform-style: preserve-3d;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    body.flat-mode .slot-board {
+      transform: rotateX(0deg);
+    }
+
+    .slot-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      border: 2px solid var(--border);
+      box-shadow:
+        0 8px 0 rgba(19, 34, 56, 0.06),
+        0 18px 34px rgba(19, 34, 56, 0.09);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      position: relative;
+      transition: transform 0.45s var(--ease-spring), border-color 0.35s, background 0.35s;
+    }
+
+    .slot-card.state-ok-tu {
+      border-color: var(--turan);
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      transform: translateY(-6px);
+    }
+    .slot-card.state-ok-hu {
+      border-color: var(--huran);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      transform: translateY(-6px);
+    }
+    .slot-card.state-reject {
+      border-color: var(--err);
+      background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+      animation: slotReject 0.55s var(--ease-out);
+    }
+    @keyframes slotReject {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-1.5deg); }
+      55% { transform: translateX(8px) rotate(1.5deg); }
+      80% { transform: translateX(-4px); }
+    }
+
+    .slot-role {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+    }
+
+    .slot-role-big {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    /* Recessed Socket */
+    .slot-socket {
+      width: 100%;
+      height: 76px;
+      border-radius: 16px;
+      border: 2.5px dashed rgba(19, 34, 56, 0.16);
+      background: rgba(241, 245, 251, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+      overflow: visible;
+      transition: all 0.35s;
+    }
+
+    .mini-block {
+      padding: 9px 18px;
+      border-radius: 13px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transform: scale(0.6) translateY(-18px);
+      opacity: 0;
+      transition: transform 0.5s var(--ease-spring), opacity 0.35s;
+    }
+    .mini-block.in {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    .mini-block.tu {
+      background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+      box-shadow: 0 5px 0 #1e40af, 0 10px 18px rgba(37, 99, 235, 0.28);
+    }
+    .mini-block.hu {
+      background: linear-gradient(145deg, #14b8a6, #0f766e);
+      box-shadow: 0 5px 0 #115e59, 0 10px 18px rgba(13, 148, 136, 0.28);
+    }
+    .mini-block.hu-fail {
+      background: linear-gradient(145deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 0 #9f1239;
+      transform: scale(0.95) rotate(-6deg);
+      opacity: 1;
+      text-decoration: line-through;
+    }
+
+    .slot-dual {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dual-chip {
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .dual-chip.tu-ok { background: var(--turan); color: #fff; }
+    .dual-chip.hu-ok { background: var(--huran); color: #fff; }
+    .dual-chip.hu-no { background: var(--err-soft); color: var(--err); border: 1.5px solid var(--err-border); text-decoration: line-through; }
+
+    .slot-example {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--ink);
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.35;
+    }
+
+    .slot-verdict {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Trap Easter Egg Banner */
+    .trap-banner {
+      margin-top: 16px;
+      background: linear-gradient(100deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid rgba(217, 119, 6, 0.35);
+      border-radius: 18px;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .trap-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .trap-icon {
+      font-size: 28px;
+    }
+    .trap-phrase {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 20px;
+      font-weight: 900;
+      background: #fff;
+      padding: 5px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--viet-border);
+    }
+    .trap-arrow-pill {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #78350f;
+    }
+
+    /* =======================================================
+       SLIDE 6: VIETNAMESE CONTRASTIVE BRIDGE
+       ======================================================= */
+    .s6-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bridge-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: 375px 1fr 420px;
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 12px 20px 14px;
+      overflow: hidden;
+    }
+
+    .bank-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      min-height: 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .bank-head {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      padding-bottom: 3px;
+      border-bottom: 2px solid var(--surface-soft);
+      flex-shrink: 0;
+    }
+
+    .b-node {
+      flex: 1;
+      min-height: 0;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.4s var(--ease-out);
+    }
+
+    .b-node.tu-hl { background: var(--turan-soft); border-color: var(--turan-border); }
+    .b-node.hu-hl { background: var(--huran-soft); border-color: var(--huran-border); }
+    .b-node.vi-amber {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: rgba(217, 119, 6, 0.48);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14);
+    }
+
+    .b-fn {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .b-txt {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .b-txt-vi {
+      font-family: 'Be Vietnam Pro', var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .vi-kw {
+      color: var(--viet-deep);
+      background: rgba(251, 191, 36, 0.34);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    .vi-kw-blue {
+      color: var(--turan-deep);
+      background: rgba(59, 130, 246, 0.15);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    .vi-kw-jade {
+      color: var(--huran-deep);
+      background: rgba(20, 184, 166, 0.17);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .bridge-svg-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bridge-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .bridge-path {
+      fill: none;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.1s var(--ease-out), opacity 0.5s;
+    }
+    .bridge-path.drawn {
+      stroke-dashoffset: 0;
+    }
+
+    .s6-bottom {
+      background: linear-gradient(95deg, #132238 0%, #1e3a5f 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 11px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .s6-bottom-main {
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .s6-pill-warn {
+      background: rgba(251, 191, 36, 0.22);
+      border: 1.5px solid #fbbf24;
+      color: #fde68a;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* =======================================================
+       SLIDE 7: 3 INTERVIEW VOICES (3D PERSPECTIVE FAN)
+       ======================================================= */
+    .s7-fan {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .voice-card {
+      background: var(--surface);
+      border-radius: 26px;
+      padding: 26px 24px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+      height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.6s var(--ease-spring), border-color 0.4s, box-shadow 0.4s;
+      position: relative;
+    }
+
+    .voice-card.v1 { transform: rotateY(6deg) translateY(8px); }
+    .voice-card.v2 { transform: translateY(-6px); }
+    .voice-card.v3 { transform: rotateY(-6deg) translateY(8px); }
+
+    .voice-card.lit {
+      transform: rotateY(0deg) translateY(-10px) scale(1.02);
+      box-shadow: var(--shadow-lg);
+    }
+    .voice-card.v1.lit { border-color: var(--turan); }
+    .voice-card.v2.lit { border-color: var(--viet); }
+    .voice-card.v3.lit { border-color: var(--huran); }
+
+    .v-avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .v-avatar {
+      width: 98px;
+      height: 98px;
+      border-radius: 24px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(19, 34, 56, 0.14);
+      transition: transform 0.5s var(--ease-spring);
+    }
+    .voice-card.lit .v-avatar {
+      transform: scale(1.06) translateY(-2px);
+    }
+    .v-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .v1 .v-avatar { border: 3px solid var(--turan); }
+    .v2 .v-avatar { border: 3px solid var(--viet); }
+    .v3 .v-avatar { border: 3px solid var(--huran); }
+
+    .v-role {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-subtle);
+    }
+    .v-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .v-bubble {
+      background: var(--surface-soft);
+      border-radius: 20px;
+      padding: 20px 18px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
+      position: relative;
+      border: 1px solid var(--border);
+    }
+    .v-bubble::before {
+      content: '“';
+      position: absolute;
+      top: -12px;
+      left: 14px;
+      font-size: 42px;
+      font-family: Georgia, serif;
+      color: rgba(37, 99, 235, 0.22);
+      line-height: 1;
+    }
+
+    .v-diagnosis {
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v1 .v-diagnosis { background: var(--turan-soft); color: var(--turan-deep); }
+    .v2 .v-diagnosis { background: var(--viet-soft); color: var(--viet-deep); }
+    .v3 .v-diagnosis { background: var(--huran-soft); color: var(--huran-deep); }
+
+    .v-diag-label {
+      font-size: 12px;
+      font-weight: 900;
+      opacity: 0.78;
+    }
+    .v-diag-text {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    /* =======================================================
+       SLIDE 8: 3D ISOMETRIC THREE-LAYER FILTER STACK
+       ======================================================= */
+    .s8-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .iso-stage {
+      position: relative;
+      height: 472px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0 4px;
+      perspective: 1300px;
+    }
+
+    /* Ambient vertical alignment guide behind the stack */
+    .iso-beam {
+      position: absolute;
+      left: 50%;
+      top: 34px;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 365px;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.28) 0%, rgba(37, 99, 235, 0.26) 50%, rgba(13, 148, 136, 0.28) 100%);
+      border-radius: 99px;
+      filter: blur(4px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .iso-stack {
+      position: relative;
+      width: 360px;
+      height: 405px;
+      transform-style: preserve-3d;
+      z-index: 2;
+    }
+
+    .iso-plane {
+      position: absolute;
+      left: 30px;
+      width: 300px;
+      height: 118px;
+      border-radius: 24px;
+      transform: rotateX(40deg) rotateZ(-16deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.55s var(--ease-spring), box-shadow 0.4s, opacity 0.4s;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+    }
+
+    .iso-plane.l1 {
+      top: 8px;
+      z-index: 6;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.97), rgba(251, 191, 36, 0.92));
+      color: #78350f;
+      box-shadow: -7px 11px 0 rgba(217, 119, 6, 0.34), -14px 22px 28px rgba(217, 119, 6, 0.2);
+    }
+    .iso-plane.l2 {
+      top: 142px;
+      z-index: 5;
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.96), rgba(37, 99, 235, 0.95));
+      color: #ffffff;
+      box-shadow: -7px 11px 0 rgba(29, 78, 216, 0.38), -14px 22px 28px rgba(37, 99, 235, 0.22);
+    }
+    .iso-plane.l3 {
+      top: 276px;
+      z-index: 4;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.96), rgba(13, 148, 136, 0.95));
+      color: #ffffff;
+      box-shadow: -7px 11px 0 rgba(15, 118, 110, 0.38), -14px 22px 28px rgba(13, 148, 136, 0.22);
+    }
+
+    .iso-plane.active-layer {
+      transform: rotateX(34deg) rotateZ(-12deg) translateZ(20px) scale(1.06);
+      border-color: #ffffff;
+      box-shadow: -10px 16px 0 rgba(19, 34, 56, 0.2), -20px 30px 40px rgba(19, 34, 56, 0.18);
+    }
+
+    .iso-num {
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      opacity: 0.9;
+    }
+    .iso-name {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .iso-sub {
+      font-size: 13.5px;
+      font-weight: 800;
+      opacity: 0.95;
+    }
+
+    .iso-loop-tag {
+      position: relative;
+      z-index: 8;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .s8-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .layer-detail {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px 22px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.4s var(--ease-out);
+      opacity: 0.52;
+      transform: scale(0.98);
+    }
+    .layer-detail.active-layer {
+      opacity: 1;
+      transform: scale(1.01) translateX(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .layer-detail.d1.active-layer { border-color: var(--viet); background: linear-gradient(135deg, #fff, #fffbeb); }
+    .layer-detail.d2.active-layer { border-color: var(--turan); background: linear-gradient(135deg, #fff, #eff6ff); }
+    .layer-detail.d3.active-layer { border-color: var(--huran); background: linear-gradient(135deg, #fff, #f0fdfa); }
+
+    .ld-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .ld-badge {
+      font-size: 14px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .d1 .ld-badge { background: var(--viet-soft); color: var(--viet-deep); }
+    .d2 .ld-badge { background: var(--turan-soft); color: var(--turan-deep); }
+    .d3 .ld-badge { background: var(--huran-soft); color: var(--huran-deep); }
+
+    .ld-q {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .ld-a {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .ld-a strong { color: var(--ink); }
+
+    /* =======================================================
+       SLIDE 9: 30-MINUTE LESSON FLOW RIBBON
+       ======================================================= */
+    .s9-phases {
+      display: grid;
+      grid-template-columns: 7fr 11fr 12fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .phase-arc {
+      padding: 10px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 15.5px;
+      border: 2px solid transparent;
+      opacity: 0.4;
+      transition: all 0.5s var(--ease-out);
+    }
+    .phase-arc.lit { opacity: 1; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .phase-arc.p1 { background: #ecfdf5; color: #047857; border-color: rgba(5, 150, 105, 0.3); }
+    .phase-arc.p2 { background: #eff6ff; color: #1d4ed8; border-color: rgba(37, 99, 235, 0.3); }
+    .phase-arc.p3 { background: #fffbeb; color: #b45309; border-color: rgba(217, 119, 6, 0.3); }
+
+    .timeline-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .t-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 295px;
+      align-items: center;
+      gap: 18px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 18px;
+      box-shadow: var(--shadow-sm);
+      opacity: 0.32;
+      transform: translateX(-14px);
+      transition: all 0.55s var(--ease-out);
+    }
+    .t-row.lit {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .t-stage {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17.5px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .t-ico {
+      font-size: 20px;
+    }
+
+    .t-bar-track {
+      height: 36px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .t-bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      padding-left: 14px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap;
+      transition: width 0.85s var(--ease-spring);
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.14);
+    }
+    .t-row.lit .t-bar-fill { width: var(--w); }
+
+    .t-bar-fill.b1 { background: linear-gradient(90deg, #38bdf8, #0284c7); }
+    .t-bar-fill.b2 { background: linear-gradient(90deg, #34d399, #059669); }
+    .t-bar-fill.b3 { background: linear-gradient(90deg, #60a5fa, #2563eb); }
+    .t-bar-fill.b4 { background: linear-gradient(90deg, #818cf8, #4f46e5); }
+    .t-bar-fill.b5 { background: linear-gradient(90deg, #fb923c, #ea580c); }
+    .t-bar-fill.b6 { background: linear-gradient(90deg, #2dd4bf, #0d9488); }
+
+    .t-thumb {
+      width: 48px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .t-act {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .s9-foot {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+    .s9-foot strong { color: var(--ink); }
+
+    /* =======================================================
+       SLIDE 10: INTERACTIVE CLASSROOM LAB & RUBRIC
+       ======================================================= */
+    .lab-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .lab-tab {
+      border: 2px solid var(--border);
+      background: #fff;
+      padding: 9px 20px;
+      border-radius: 14px;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+      box-shadow: var(--shadow-sm);
+    }
+    .lab-tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .lab-panel {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeSlide 0.4s var(--ease-out);
+    }
+    .lab-panel.active { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.3s;
+    }
+    .q-card.solved {
+      border-color: rgba(5, 150, 105, 0.45);
+      background: linear-gradient(155deg, #fff, #f0fdf4);
+    }
+
+    .q-sent {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .q-blank {
+      display: inline-block;
+      min-width: 82px;
+      text-align: center;
+      padding: 1px 10px;
+      border-bottom: 3px solid var(--turan);
+      color: var(--turan);
+      font-weight: 900;
+      margin: 0 3px;
+    }
+    .q-card.solved .q-blank {
+      border-bottom-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-soft);
+      border-radius: 8px;
+    }
+
+    .q-opts {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .opt-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      padding: 7px 14px;
+      border-radius: 11px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .opt-btn:hover { background: #e2e8f0; }
+    .opt-btn.correct { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .opt-btn.wrong { background: var(--err); color: #fff; border-color: var(--err); animation: rejectShake 0.4s; }
+
+    .q-reason {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ok);
+      min-height: 20px;
+    }
+
+    .lab-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .reveal-all-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--turan), var(--turan-deep));
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Error Correction Cards */
+    .fix-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .fix-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s var(--ease-out);
+    }
+    .fix-card:hover { transform: translateX(4px); border-color: var(--turan-border); }
+    .fix-card.fixed { border-color: rgba(5, 150, 105, 0.45); background: linear-gradient(145deg, #fff, #f0fdf4); }
+
+    .fix-sent { font-size: 22px; font-weight: 800; }
+    .fix-status {
+      font-size: 14px;
+      font-weight: 800;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .fix-card.fixed .fix-status { background: var(--ok-soft); color: var(--ok); }
+
+    /* Activity 3 + 10-Point Donut Rubric */
+    .act3-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 24px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .scenario-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .workshop-hero {
+      width: 100%;
+      height: 175px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    .workshop-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%;
+      transition: transform 0.8s var(--ease-out);
+    }
+    .workshop-hero:hover img { transform: scale(1.05); }
+    .workshop-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .sc-item {
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sc-emoji { font-size: 26px; }
+    .sc-item h4 { font-size: 15.5px; font-weight: 900; margin-bottom: 2px; }
+    .sc-item p { font-size: 13.5px; color: var(--ink-muted); font-weight: 600; }
+
+    .rubric-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rubric-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .r-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+    .r-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    /* =======================================================
+       SLIDE 11: CONCLUSION, LIMITS & REFERENCES
+       ======================================================= */
+    .s11-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .s11-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 22px 22px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+    }
+    .pillar-card.c1::before { background: var(--turan); }
+    .pillar-card.c2::before { background: var(--viet); }
+    .pillar-card.c3::before { background: var(--huran); }
+
+    .p-icon { font-size: 30px; margin-bottom: 10px; }
+    .pillar-card h3 { font-size: 19px; font-weight: 900; margin-bottom: 8px; }
+    .pillar-card p { font-size: 14.5px; color: var(--ink-muted); line-height: 1.5; font-weight: 600; }
+
+    .s11-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .limit-card, .ref-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px 22px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .limit-card h4, .ref-card h4 {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .limit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .limit-list li::before {
+      content: '• ';
+      color: var(--viet);
+      font-weight: 900;
+    }
+
+    .ref-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.2px;
+      color: var(--ink-muted);
+      line-height: 1.42;
+    }
+
+    .thanks-ribbon {
+      background: linear-gradient(95deg, #1d4ed8 0%, #0d9488 60%, #d97706 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.24);
+    }
+
+    /* =======================================================
+       FLOATING CONTROL DOCK, OVERVIEW GRID & PRESENTER NOTES
+       ======================================================= */
+    #hud-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100vw - 16px);
+      background: rgba(19, 34, 56, 0.94);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    @media (max-width: 680px) {
+      #hud-dock { gap: 4px; padding: 6px 8px; }
+      .hud-btn { padding: 0 9px; font-size: 12px; }
+      #step-pips, .hud-sep { display: none; }
+    }
+
+    .hud-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .hud-btn:active { transform: scale(0.95); }
+    .hud-btn.on { background: var(--turan); }
+
+    .hud-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    #hud-counter {
+      font-size: 13.5px;
+      font-weight: 800;
+      min-width: 56px;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    #step-pips {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      padding: 0 4px;
+    }
+    .pip {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transition: all 0.3s;
+    }
+    .pip.done { background: #38bdf8; }
+    .pip.curr { width: 18px; border-radius: 99px; background: #fbbf24; }
+
+    /* Overview Modal */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+    }
+    #overview-modal.open { display: flex; }
+
+    .ov-header {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .ov-grid {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .ov-card {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .ov-card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+    .ov-card.current { border-color: #fbbf24; background: #fffbeb; }
+    .ov-num { font-size: 12px; font-weight: 900; color: var(--turan); margin-bottom: 4px; }
+    .ov-title { font-size: 15.5px; font-weight: 800; line-height: 1.35; }
+
+    /* Presenter Notes Drawer */
+    #notes-drawer {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      bottom: 72px;
+      width: min(370px, calc(100vw - 24px));
+      background: rgba(19, 34, 56, 0.97);
+      color: #f8fafc;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+      padding: 22px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(420px);
+      transition: transform 0.36s var(--ease-out);
+    }
+    #notes-drawer.open { transform: translateX(0); }
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding-bottom: 12px;
+    }
+    .notes-body {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .note-block {
+      background: rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .note-lang {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fbbf24;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport">
+    <div id="camera-rig">
+      <div id="deck-frame">
+        <div id="progress-track"><div id="progress-fill"></div></div>
+
+        <!-- ==================== SLIDE 1: COVER ==================== -->
+        <section class="slide active" data-steps="0" data-title="封面：突然與忽然">
+          <div class="s1-wrap">
+            <div class="s1-stage-3d">
+              <div class="s1-plinth"></div>
+              <div class="tile-3d cobalt" onclick="nextStep()" title="突然 — 副詞＋形容詞">
+                <div class="tile-char">突然</div>
+                <div class="tile-sub">副詞 ＋ 形容詞</div>
+              </div>
+              <div class="s1-vs-orb">≠ ?</div>
+              <div class="tile-3d jade" onclick="nextStep()" title="忽然 — 主要作副詞">
+                <div class="tile-char">忽然</div>
+                <div class="tile-sub">主要作副詞</div>
+              </div>
+            </div>
+
+            <div class="s1-kicker">
+              <span>國立臺中教育大學</span>
+              <span>·</span>
+              <span>華語文教學碩士班</span>
+            </div>
+
+            <h1 class="s1-title">
+              越南籍華語學習者「突然」與「忽然」<br />之學習困難與教學建議
+            </h1>
+
+            <div class="s1-meta-bar">
+              <span>課程：<strong>華語詞彙學期末論文</strong></span>
+              <span class="s1-meta-sep"></span>
+              <span>報告人：<strong>黎氏娥</strong></span>
+              <span class="s1-meta-sep"></span>
+              <span>漢越對比 × 三層次教學</span>
+            </div>
+
+            <div class="s1-hint">
+              <span>按 <span class="kbd">→</span> 或 <span class="kbd">Space</span> 推進動畫</span>
+              <span>·</span>
+              <span><span class="kbd">C</span> 切換 3D 運鏡</span>
+              <span>·</span>
+              <span><span class="kbd">P</span> 講稿備忘</span>
+              <span>·</span>
+              <span><span class="kbd">G</span> 總覽</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: WEATHER STORY ==================== -->
+        <section class="slide" data-steps="3" data-title="01 前言：意思相近，用法不同">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip"><span class="dot"></span>01 前言・研究動機</div>
+              <h2 class="slide-title">意思相近，不代表用法相同</h2>
+            </div>
+            <div class="slide-num-badge">02 / 11</div>
+          </div>
+
+          <div class="s2-grid">
+            <!-- Animated Living 3D Weather Diorama with Camera Zoom/Pan -->
+            <div class="weather-stage" id="weather-stage" onclick="toggleWeatherClick()" title="點擊切換晴天／下雨運鏡">
+              <div class="weather-pill" id="weather-pill">☀ 原本晴天</div>
+              <div class="sun-shimmer"></div>
+              <img class="weather-photo" src="./assets/weather_diorama.jpg" alt="3D 晴天突然下雨微型場景" />
+              <div class="rain-layer" id="rain-layer"></div>
+              <div class="weather-cam-hint" id="weather-cam-hint">🎥 3D 運鏡：點擊或按 → 拉遠看突變</div>
+            </div>
+
+            <!-- Contrast Cards -->
+            <div class="s2-compare">
+              <div class="s2-card good reveal" data-step="1">
+                <div class="s2-tag">✔ 動詞前（狀語）：兩詞都可以</div>
+                <div class="s2-sentence">
+                  <span>天</span>
+                  <span class="tok-tu">突然</span>
+                  <span>／</span>
+                  <span class="tok-hu">忽然</span>
+                  <span>下雨了。</span>
+                </div>
+                <div class="s2-tag">例：天氣突然／忽然變冷了</div>
+              </div>
+
+              <div class="s2-card split reveal" data-step="2">
+                <div class="s2-tag">⚠ 程度副詞後（謂語／補語）：不再互換！</div>
+                <div class="s2-sentence">
+                  <span>這場雨來得太</span>
+                  <span class="tok-tu">突然</span>
+                  <span>了 ✔</span>
+                </div>
+                <div class="s2-sentence">
+                  <span class="bounce-reject">
+                    <span>太</span>
+                    <span class="tok-err">忽然</span>
+                    <span>了 ✗</span>
+                  </span>
+                  <span style="font-size:15px;color:var(--ink-muted);margin-left:8px;">（這件事太突然了 ✔）</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Core Question Banner -->
+            <div class="s2-core-banner reveal" data-step="3">
+              <span class="q-badge">核心研究問題</span>
+              <span class="q-text">當詞義對應與句法分布不一致時，如何協助學習者由「翻譯理解」走向「正確選詞」？</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: RESEARCH DESIGN ==================== -->
+        <section class="slide" data-steps="2" data-title="02 研究問題與方法">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip"><span class="dot"></span>02 研究問題與研究方法</div>
+              <h2 class="slide-title">三個核心問題 × 三種研究方法</h2>
+            </div>
+            <div class="slide-num-badge">03 / 11</div>
+          </div>
+
+          <div class="s3-grid">
+            <div>
+              <div class="s3-col-title">🔎 三個研究問題</div>
+              <div class="s3-q-list">
+                <div class="s3-q-item">
+                  <div class="q-num-cube c1">1</div>
+                  <div class="q-body">
+                    <h3>語義、詞性與句法異同</h3>
+                    <p>「突然」與「忽然」在哪些位置可以互換？哪些位置不行？</p>
+                  </div>
+                </div>
+                <div class="s3-q-item">
+                  <div class="q-num-cube c2">2</div>
+                  <div class="q-body">
+                    <h3>漢越對比與實際選詞困難</h3>
+                    <p>越南語翻譯對應（đột nhiên / bỗng nhiên / bất ngờ）與訪談反映出哪些卡關點？</p>
+                  </div>
+                </div>
+                <div class="s3-q-item">
+                  <div class="q-num-cube c3">3</div>
+                  <div class="q-body">
+                    <h3>針對性教學策略與評量</h3>
+                    <p>如何將分析轉化為可執行的 30 分鐘課堂流程與形成性評量？</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="s3-col-title">🧭 三重方法設計</div>
+              <div class="s3-methods reveal" data-step="1">
+                <div class="method-prism">
+                  <div class="m-icon blue">📚</div>
+                  <div>
+                    <h4>文獻分析法</h4>
+                    <p>整理前人詞性辨析、三平面差異與語料庫偏誤研究，釐清研究界線。</p>
+                    <div class="lit-pills">
+                      <span class="lit-pill">陸丙甫 1992</span>
+                      <span class="lit-pill">余江瑤 2014</span>
+                      <span class="lit-pill">門星辰 2023</span>
+                      <span class="lit-pill">現代漢語八百詞</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="method-prism">
+                  <div class="m-icon amber">🌉</div>
+                  <div>
+                    <h4>漢越語言對比分析法</h4>
+                    <p>固定相同事件內容，抽換目標詞與句法位置，對照越南語自然表達。</p>
+                  </div>
+                </div>
+
+                <div class="method-prism">
+                  <div class="m-icon jade">🎙</div>
+                  <div>
+                    <h4>訪談法（共 3 位受訪者）</h4>
+                    <p>臺灣 B2 學習者（1）＋ 越南當地學習者（1）＋ 越南華語教師（1）</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s3-flow-strip reveal" data-step="2">
+            <span>📖 整理文獻與詞性</span>
+            <span class="flow-arrow">➜</span>
+            <span>🧩 自編漢越對比例句</span>
+            <span class="flow-arrow">➜</span>
+            <span>🗣 結合訪談歸納困難</span>
+            <span class="flow-arrow">➜</span>
+            <span>🎯 產出教學流程與評量</span>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: SHARED MEANING ==================== -->
+        <section class="slide" data-steps="2" data-title="03 語義共同點：動詞前可互換">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip jade"><span class="dot"></span>03 研究結果・語義共同點</div>
+              <h2 class="slide-title">什麼時候像「雙胞胎」？動詞前面都可以！</h2>
+            </div>
+            <div class="slide-num-badge">04 / 11</div>
+          </div>
+
+          <div class="s4-main">
+            <!-- 3D Study Desk & Ringing Phone Diorama -->
+            <div class="phone-diorama">
+              <div class="scene-caption-top">📖 正在看書 ⋯⋯ ⚡ 電話響了！</div>
+              <img class="phone-photo" src="./assets/phone_diorama.jpg" alt="3D 書桌與突然響起的手機模型" />
+              <div class="phone-pulse-anchor">
+                <div class="wave-ring"></div>
+                <div class="wave-ring"></div>
+                <div class="wave-ring"></div>
+              </div>
+              <div class="diorama-traits">
+                <span class="trait-chip">⏱ 短時間內出現</span>
+                <span class="trait-chip">😲 出乎預期</span>
+              </div>
+            </div>
+
+            <!-- Twin Example Sentences -->
+            <div class="s4-right">
+              <div class="twin-card tu reveal" data-step="1">
+                <div class="twin-sentence">
+                  我正在看書，電話 <span class="tok-tu">突然</span> 響了。
+                </div>
+                <div class="ok-stamp">✓</div>
+              </div>
+
+              <div class="twin-eq reveal" data-step="1">⇅ 基本命題內容相近・典型動詞前狀語位置可互換 ⇅</div>
+
+              <div class="twin-card hu reveal" data-step="1">
+                <div class="twin-sentence">
+                  我正在看書，電話 <span class="tok-hu">忽然</span> 響了。
+                </div>
+                <div class="ok-stamp">✓</div>
+              </div>
+
+              <div class="s4-rule-box reveal" data-step="2">
+                <div class="bulb">💡</div>
+                <p>
+                  <strong>教學第一步：先認「共同點」</strong><br />
+                  不必在所有句子裡強迫學生二選一！先讓學生用同一情境感受兩詞都能修飾動作，再拉開句法差異。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: 3D GRAMMAR SLOT BOARD ==================== -->
+        <section class="slide" data-steps="4" data-title="03 句法差異：四格詞性積木遊戲">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip"><span class="dot"></span>03 研究結果・詞性與句法分布（表 1）</div>
+              <h2 class="slide-title">四格詞性積木：「突然」通吃 4 格，「忽然」專攻 1 格</h2>
+            </div>
+            <div class="slide-num-badge">05 / 11</div>
+          </div>
+
+          <div class="s5-toolbar">
+            <div class="s5-legends">
+              <div class="legend-pill tu">🟦 突然 ＝ 副詞 ＋ 形容詞（4/4 格）</div>
+              <div class="legend-pill hu">🟩 忽然 ＝ 主要作副詞（僅 1/4 格）</div>
+            </div>
+
+            <div class="s5-mode-btns">
+              <button class="mode-btn active" id="m-empty" onclick="setSlotMode('empty')">空槽</button>
+              <button class="mode-btn tu" id="m-tu" onclick="setSlotMode('tu')">放入「突然」</button>
+              <button class="mode-btn hu" id="m-hu" onclick="setSlotMode('hu')">放入「忽然」</button>
+              <button class="mode-btn" id="m-both" onclick="setSlotMode('both')">雙詞總覽</button>
+            </div>
+          </div>
+
+          <div class="slot-board-wrap">
+            <div class="slot-board" id="slot-board">
+              <!-- Slot 1: 狀語 -->
+              <div class="slot-card" data-slot="0">
+                <span class="slot-role">修飾動作（動詞前）</span>
+                <div class="slot-role-big">① 狀語</div>
+                <div class="slot-socket" id="sock-0"></div>
+                <div class="slot-example" id="ex-0">他 ___ 站了起來。</div>
+                <div class="slot-verdict" id="verd-0">待測試</div>
+              </div>
+
+              <!-- Slot 2: 定語 -->
+              <div class="slot-card" data-slot="1">
+                <span class="slot-role">直接修飾名詞</span>
+                <div class="slot-role-big">② 定語</div>
+                <div class="slot-socket" id="sock-1"></div>
+                <div class="slot-example" id="ex-1">一個 ___ 的決定</div>
+                <div class="slot-verdict" id="verd-1">待測試</div>
+              </div>
+
+              <!-- Slot 3: 謂語 -->
+              <div class="slot-card" data-slot="2">
+                <span class="slot-role">接在「很／太」後面</span>
+                <div class="slot-role-big">③ 謂語</div>
+                <div class="slot-socket" id="sock-2"></div>
+                <div class="slot-example" id="ex-2">這件事太 ___ 了。</div>
+                <div class="slot-verdict" id="verd-2">待測試</div>
+              </div>
+
+              <!-- Slot 4: 補語 -->
+              <div class="slot-card" data-slot="3">
+                <span class="slot-role">接在「得」字後面</span>
+                <div class="slot-role-big">④ 補語</div>
+                <div class="slot-socket" id="sock-3"></div>
+                <div class="slot-example" id="ex-3">事情發生得很 ___。</div>
+                <div class="slot-verdict" id="verd-3">待測試</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Magnifying Glass Trap Banner -->
+          <div class="trap-banner reveal" data-step="4">
+            <div class="trap-left">
+              <span class="trap-icon">🔍</span>
+              <div>
+                <div style="font-size:13px;font-weight:900;color:#b45309;">別被「的」字騙了！直接修飾 vs. 間接修飾</div>
+                <div class="trap-arrow-pill">
+                  這裡「忽然」修飾的是動詞<strong>「出現」</strong>，並不是直接修飾名詞「問題」！
+                </div>
+              </div>
+            </div>
+            <div class="trap-phrase">
+              <span class="tok-hu">忽然</span>
+              <span style="color:var(--huran-deep);">➜ 出現</span>
+              <span style="color:var(--ink-muted);">的問題</span>
+              <span style="color:var(--ok);margin-left:6px;">✔</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: VIETNAMESE CONTRASTIVE BRIDGE ==================== -->
+        <section class="slide" data-steps="2" data-title="03 漢越對比：跳脫一對一翻譯">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip amber"><span class="dot"></span>03 研究結果・漢越語言對比（表 2）</div>
+              <h2 class="slide-title">翻譯看「整句功能」，不是單字一對一</h2>
+            </div>
+            <div class="slide-num-badge">06 / 11</div>
+          </div>
+
+          <div class="s6-wrap">
+            <div class="bridge-stage" id="bridge-stage">
+              <!-- Left Bank: Mandarin -->
+              <div class="bank-col">
+                <div class="bank-head">華語例句（依句法功能）</div>
+                <div class="b-node tu-hl">
+                  <span class="b-fn">狀語</span>
+                  <span class="b-txt">他<span class="tok-tu">突然</span>哭了。</span>
+                </div>
+                <div class="b-node hu-hl">
+                  <span class="b-fn">狀語</span>
+                  <span class="b-txt">他<span class="tok-hu">忽然</span>哭了。</span>
+                </div>
+                <div class="b-node tu-hl">
+                  <span class="b-fn">定語</span>
+                  <span class="b-txt">一個<span class="tok-tu">突然</span>的決定</span>
+                </div>
+                <div class="b-node tu-hl">
+                  <span class="b-fn">謂語</span>
+                  <span class="b-txt">這件事太<span class="tok-tu">突然</span>了。</span>
+                </div>
+                <div class="b-node tu-hl">
+                  <span class="b-fn">補語</span>
+                  <span class="b-txt">事情發生得很<span class="tok-tu">突然</span>。</span>
+                </div>
+              </div>
+
+              <!-- Middle SVG Spline Bridge (Zero main-thread SMIL overhead) -->
+              <div class="bridge-svg-box">
+                <svg class="bridge-svg" viewBox="0 0 260 360" preserveAspectRatio="none">
+                  <!-- Adverb paths (Always visible on step 0+) -->
+                  <path id="bp-1" class="bridge-path drawn" d="M 4 64 C 100 64, 160 64, 256 64" stroke="#2563eb" />
+                  <path id="bp-2" class="bridge-path drawn" d="M 4 130 C 100 130, 160 130, 256 130" stroke="#0d9488" />
+                  <!-- Adjective paths -> bất ngờ (Animated on step 1) -->
+                  <path id="bp-3" class="bridge-path vi-path" d="M 4 196 C 100 196, 160 196, 256 196" stroke="#d97706" />
+                  <path id="bp-4" class="bridge-path vi-path" d="M 4 262 C 100 262, 160 262, 256 262" stroke="#d97706" />
+                  <path id="bp-5" class="bridge-path vi-path" d="M 4 328 C 100 328, 160 328, 256 328" stroke="#d97706" />
+
+                  <!-- Clean endpoint anchor dots -->
+                  <circle cx="8" cy="64" r="4.5" fill="#2563eb" /><circle cx="252" cy="64" r="4.5" fill="#2563eb" />
+                  <circle cx="8" cy="130" r="4.5" fill="#0d9488" /><circle cx="252" cy="130" r="4.5" fill="#0d9488" />
+                  <g id="vi-beads" style="opacity:0;transition:opacity 0.45s;">
+                    <circle cx="8" cy="196" r="4.5" fill="#d97706" /><circle cx="252" cy="196" r="4.5" fill="#d97706" />
+                    <circle cx="8" cy="262" r="4.5" fill="#d97706" /><circle cx="252" cy="262" r="4.5" fill="#d97706" />
+                    <circle cx="8" cy="328" r="4.5" fill="#d97706" /><circle cx="252" cy="328" r="4.5" fill="#d97706" />
+                  </g>
+
+                  <!-- Center Badge -->
+                  <g id="bridge-badge" transform="translate(130, 262)" style="opacity:0;transition:opacity 0.45s;">
+                    <rect x="-74" y="-20" width="148" height="40" rx="20" fill="#fffbeb" stroke="#d97706" stroke-width="2.5" />
+                    <text x="0" y="6" text-anchor="middle" fill="#b45309" font-size="14" font-weight="900">形容詞性 ➜ bất ngờ</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Right Bank: Vietnamese -->
+              <div class="bank-col">
+                <div class="bank-head">越南語自然對應表達</div>
+                <div class="b-node">
+                  <span class="b-txt-vi">Anh ấy <span class="vi-kw-blue">đột nhiên</span> bật khóc.</span>
+                </div>
+                <div class="b-node">
+                  <span class="b-txt-vi">Anh ấy <span class="vi-kw-jade">bỗng nhiên</span> bật khóc.</span>
+                </div>
+                <div class="b-node" id="vi-r1">
+                  <span class="b-txt-vi">Một quyết định <span class="vi-kw">bất ngờ</span>.</span>
+                </div>
+                <div class="b-node" id="vi-r2">
+                  <span class="b-txt-vi">Chuyện này quá <span class="vi-kw">bất ngờ</span>.</span>
+                </div>
+                <div class="b-node" id="vi-r3">
+                  <span class="b-txt-vi">Sự việc xảy ra rất <span class="vi-kw">bất ngờ</span>.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="s6-bottom reveal" data-step="2">
+              <div class="s6-bottom-main">
+                若只教「突然＝đột nhiên」、「忽然＝bỗng nhiên」，學生就容易漏掉形容詞性用法（<strong style="color:#fde68a;">bất ngờ</strong>）！
+              </div>
+              <span class="s6-pill-warn">翻譯是起點，不是唯一依據</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: THREE VOICES ==================== -->
+        <section class="slide" data-steps="3" data-title="03 訪談結果：三位受訪者視角">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip jade"><span class="dot"></span>03 研究結果・訪談發現</div>
+              <h2 class="slide-title">三位受訪者的真實聲音：感覺 vs. 結構</h2>
+            </div>
+            <div class="slide-num-badge">07 / 11</div>
+          </div>
+
+          <div class="s7-fan">
+            <!-- Voice 1 -->
+            <div class="voice-card v1 reveal" data-step="1" id="vc-1">
+              <div class="v-avatar-row">
+                <div class="v-avatar"><img src="./assets/voice_tw_b2.jpg" alt="臺灣 B2 學習者 3D 肖像" /></div>
+                <div>
+                  <div class="v-role">受訪者 01・在臺留學</div>
+                  <div class="v-name">臺灣 B2 學習者</div>
+                </div>
+              </div>
+              <div class="v-bubble">
+                口語交際時我幾乎都用「突然」，覺得「忽然」好像比較偏書面語……
+              </div>
+              <div class="v-diagnosis">
+                <span class="v-diag-label">診斷觀察</span>
+                <span class="v-diag-text">單憑「口語／書面」語體區分，無法解釋兩詞的句法限制。</span>
+              </div>
+            </div>
+
+            <!-- Voice 2 -->
+            <div class="voice-card v2 reveal" data-step="2" id="vc-2">
+              <div class="v-avatar-row">
+                <div class="v-avatar"><img src="./assets/voice_vn_learner.jpg" alt="越南華語學習者 3D 肖像" /></div>
+                <div>
+                  <div class="v-role">受訪者 02・越南當地</div>
+                  <div class="v-name">越南華語學習者</div>
+                </div>
+              </div>
+              <div class="v-bubble">
+                選詞主要看字面意思，兩個詞這麼像的時候，我大多憑語感猜！
+              </div>
+              <div class="v-diagnosis">
+                <span class="v-diag-label">診斷觀察</span>
+                <span class="v-diag-text">依賴共同詞義與語感，缺乏「先看修飾成分」的可操作步驟。</span>
+              </div>
+            </div>
+
+            <!-- Voice 3 -->
+            <div class="voice-card v3 reveal" data-step="3" id="vc-3">
+              <div class="v-avatar-row">
+                <div class="v-avatar"><img src="./assets/voice_vn_teacher.jpg" alt="越南任教華語教師 3D 肖像" /></div>
+                <div>
+                  <div class="v-role">受訪者 03・教學現場</div>
+                  <div class="v-name">越南任教華語教師</div>
+                </div>
+              </div>
+              <div class="v-bubble">
+                我會先帶學生找句子成分：空格要修飾動作、名詞，還是描述事件性質？
+              </div>
+              <div class="v-diagnosis">
+                <span class="v-diag-label">教學啟發</span>
+                <span class="v-diag-text">以具體情境例句引導辨認句法功能，把直覺轉為清楚判準。</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: 3D ISOMETRIC 3-LAYER ARCHITECTURE ==================== -->
+        <section class="slide" data-steps="3" data-title="03 核心貢獻：三層次分析架構">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip"><span class="dot"></span>03 本文提出・三層次分析架構（表 3）</div>
+              <h2 class="slide-title">語義 — 句法 — 語境：三層立體診斷濾網</h2>
+            </div>
+            <div class="slide-num-badge">08 / 11</div>
+          </div>
+
+          <div class="s8-layout">
+            <!-- 3D Floating Glass Planes -->
+            <div class="iso-stage">
+              <div class="iso-beam"></div>
+              <div class="iso-stack">
+                <div class="iso-plane l1 active-layer" id="iso-1" onclick="focusLayer(1)">
+                  <span class="iso-num">LAYER 01</span>
+                  <span class="iso-name">語義</span>
+                  <span class="iso-sub">事件是否突發、意外？</span>
+                </div>
+                <div class="iso-plane l2" id="iso-2" onclick="focusLayer(2)">
+                  <span class="iso-num">LAYER 02</span>
+                  <span class="iso-name">句法</span>
+                  <span class="iso-sub">修飾動作、名詞或性質？</span>
+                </div>
+                <div class="iso-plane l3" id="iso-3" onclick="focusLayer(3)">
+                  <span class="iso-num">LAYER 03</span>
+                  <span class="iso-name">語境</span>
+                  <span class="iso-sub">整句溝通是否自然得體？</span>
+                </div>
+              </div>
+              <div class="iso-loop-tag">🔄 非單向死背，而是可反覆檢查的循環選詞過程</div>
+            </div>
+
+            <!-- Right Diagnostic Cards -->
+            <div class="s8-cards">
+              <div class="layer-detail d1 active-layer" id="ld-1" onclick="focusLayer(1)">
+                <div class="ld-top">
+                  <span class="ld-badge">第 1 層・語義層次</span>
+                  <span style="font-size:13px;font-weight:800;color:var(--viet-deep);">點擊切換視角</span>
+                </div>
+                <div class="ld-q">診斷問題：是否理解兩詞的共同意義？</div>
+                <div class="ld-a">教學回應 ➜ <strong>相同事件的雙詞描述</strong>（建立共同語義基礎）</div>
+              </div>
+
+              <div class="layer-detail d2" id="ld-2" onclick="focusLayer(2)">
+                <div class="ld-top">
+                  <span class="ld-badge">第 2 層・句法層次</span>
+                </div>
+                <div class="ld-q">診斷問題：是否掌握可互換與不可互換條件？</div>
+                <div class="ld-a">教學回應 ➜ <strong>最小對比例句與句子改錯</strong>（攻克定／謂／補）</div>
+              </div>
+
+              <div class="layer-detail d3" id="ld-3" onclick="focusLayer(3)">
+                <div class="ld-top">
+                  <span class="ld-badge">第 3 層・語境層次</span>
+                </div>
+                <div class="ld-q">診斷問題：能否依真實情境自然表達？</div>
+                <div class="ld-a">教學回應 ➜ <strong>漢越整句翻譯及口語敘事任務</strong>（轉化為實際產出）</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: 30-MINUTE LESSON FLOW ==================== -->
+        <section class="slide" data-steps="3" data-title="04 教學啟示：30 分鐘教學流程">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip amber"><span class="dot"></span>04 教學啟示與建議（表 4）</div>
+              <h2 class="slide-title">30 分鐘教學流程：先共同點 → 後差異 → 再應用</h2>
+            </div>
+            <div class="slide-num-badge">09 / 11</div>
+          </div>
+
+          <!-- 3 Macro Phases -->
+          <div class="s9-phases">
+            <div class="phase-arc p1" id="ph-1"><span>① 先共同點</span><span>7 分鐘</span></div>
+            <div class="phase-arc p2" id="ph-2"><span>② 後差異</span><span>11 分鐘</span></div>
+            <div class="phase-arc p3" id="ph-3"><span>③ 再應用</span><span>12 分鐘</span></div>
+          </div>
+
+          <!-- 6 Proportional Animated Bars -->
+          <div class="timeline-rows">
+            <div class="t-row" data-phase="1">
+              <div class="t-stage"><span class="t-ico">🌦</span>情境導入</div>
+              <div class="t-bar-track"><div class="t-bar-fill b1" style="--w:42%;">3 分鐘</div></div>
+              <div class="t-act"><span>觀看天氣突然改變圖片或短片</span><img class="t-thumb" src="./assets/weather_diorama.jpg" alt="天氣情境" /></div>
+            </div>
+            <div class="t-row" data-phase="1">
+              <div class="t-stage"><span class="t-ico">💬</span>語義理解</div>
+              <div class="t-bar-track"><div class="t-bar-fill b2" style="--w:54%;">4 分鐘</div></div>
+              <div class="t-act"><span>以同一事件比較「突然」與「忽然」</span><img class="t-thumb" src="./assets/phone_diorama.jpg" alt="語義情境" /></div>
+            </div>
+            <div class="t-row" data-phase="2">
+              <div class="t-stage"><span class="t-ico">🧩</span>句法辨析</div>
+              <div class="t-bar-track"><div class="t-bar-fill b3" style="--w:78%;">6 分鐘</div></div>
+              <div class="t-act"><span>比較狀語、定語、謂語及補語</span></div>
+            </div>
+            <div class="t-row" data-phase="2">
+              <div class="t-stage"><span class="t-ico">🌉</span>漢越對比</div>
+              <div class="t-bar-track"><div class="t-bar-fill b4" style="--w:66%;">5 分鐘</div></div>
+              <div class="t-act"><span>比較整句翻譯與詞語功能</span></div>
+            </div>
+            <div class="t-row" data-phase="3">
+              <div class="t-stage"><span class="t-ico">✏️</span>練習與診斷</div>
+              <div class="t-bar-track"><div class="t-bar-fill b5" style="--w:94%;">7 分鐘</div></div>
+              <div class="t-act"><span>選詞填空、句子改錯並說明理由</span></div>
+            </div>
+            <div class="t-row" data-phase="3">
+              <div class="t-stage"><span class="t-ico">🎤</span>情境運用</div>
+              <div class="t-bar-track"><div class="t-bar-fill b6" style="--w:66%;">5 分鐘</div></div>
+              <div class="t-act"><span>生活口語描述及教師即時回饋</span><img class="t-thumb" src="./assets/classroom_diorama.jpg" alt="課堂互動" /></div>
+            </div>
+          </div>
+
+          <div class="s9-foot">
+            <span>⏱ <strong>合計 30 分鐘</strong>｜建議教學設計，尚未實際實施</span>
+            <span>🎚 分級彈性：初級先練狀語與「太突然了」，進階再擴充定語、補語並逐步減少越語輔助</span>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: INTERACTIVE LAB & RUBRIC ==================== -->
+        <section class="slide" data-steps="2" data-title="04 互動練習與十分制評量">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip jade"><span class="dot"></span>04 課堂練習與形成性評量（可直接點擊示範！）</div>
+              <h2 class="slide-title">三項課堂活動 & 十分制形成性評量</h2>
+            </div>
+            <div class="slide-num-badge">10 / 11</div>
+          </div>
+
+          <div class="lab-tabs">
+            <button class="lab-tab active" id="lt-0" onclick="switchLab(0)">活動一：選詞填空（4題）</button>
+            <button class="lab-tab" id="lt-1" onclick="switchLab(1)">活動二：句子改錯（點擊抓錯）</button>
+            <button class="lab-tab" id="lt-2" onclick="switchLab(2)">活動三：情境輸出 & 十分制評量</button>
+          </div>
+
+          <!-- TAB 0: FILL IN THE BLANK -->
+          <div class="lab-panel active" id="lp-0">
+            <div class="quiz-grid">
+              <div class="q-card" data-ans="both" data-display="突然／忽然" data-reason="✔ 動詞「響」前作狀語，兩詞皆可！">
+                <div class="q-sent">① 我正在寫作業，電話 <span class="q-blank">____</span> 響了。</div>
+                <div class="q-opts">
+                  <button class="opt-btn" onclick="checkQ(this,'tu')">只能「突然」</button>
+                  <button class="opt-btn" onclick="checkQ(this,'both')">突然／忽然皆可</button>
+                </div>
+                <div class="q-reason"></div>
+              </div>
+
+              <div class="q-card" data-ans="tu" data-display="突然" data-reason="✔ 程度副詞「太」修飾形容詞性「突然」（須說明理由）">
+                <div class="q-sent">② 這個消息來得太 <span class="q-blank">____</span> 了。</div>
+                <div class="q-opts">
+                  <button class="opt-btn" onclick="checkQ(this,'tu')">只能「突然」</button>
+                  <button class="opt-btn" onclick="checkQ(this,'both')">突然／忽然皆可</button>
+                </div>
+                <div class="q-reason"></div>
+              </div>
+
+              <div class="q-card" data-ans="both" data-display="突然／忽然" data-reason="✔ 動詞「停」前作狀語，兩詞皆可！">
+                <div class="q-sent">③ 他走著走著，<span class="q-blank">____</span> 停了下來。</div>
+                <div class="q-opts">
+                  <button class="opt-btn" onclick="checkQ(this,'tu')">只能「突然」</button>
+                  <button class="opt-btn" onclick="checkQ(this,'both')">突然／忽然皆可</button>
+                </div>
+                <div class="q-reason"></div>
+              </div>
+
+              <div class="q-card" data-ans="tu" data-display="突然" data-reason="✔ 直接修飾名詞「決定」作定語（須說明理由）">
+                <div class="q-sent">④ 這是一個 <span class="q-blank">____</span> 的決定。</div>
+                <div class="q-opts">
+                  <button class="opt-btn" onclick="checkQ(this,'tu')">只能「突然」</button>
+                  <button class="opt-btn" onclick="checkQ(this,'both')">突然／忽然皆可</button>
+                </div>
+                <div class="q-reason"></div>
+              </div>
+            </div>
+            <div class="lab-action-row">
+              <span style="font-size:14px;font-weight:700;color:var(--ink-muted);">💡 教師須要求學生至少解釋第 ② 與第 ④ 題的選詞理由，避免靠猜題答對。</span>
+              <button class="reveal-all-btn" onclick="revealAllQuiz()">✨ 一鍵顯示全部參考答案</button>
+            </div>
+          </div>
+
+          <!-- TAB 1: ERROR CORRECTION -->
+          <div class="lab-panel" id="lp-1">
+            <div class="fix-list">
+              <div class="fix-card" onclick="toggleFix(this)" data-before="① 這件事發生得很 <span class='tok-err'>忽然</span>。" data-after="① 這件事發生得很 <span class='tok-tu'>突然</span>。">
+                <div class="fix-sent">① 這件事發生得很 <span class="tok-hu">忽然</span>。</div>
+                <div class="fix-status">點擊檢查 ／ 改錯</div>
+              </div>
+              <div class="fix-card" onclick="toggleFix(this)" data-before="② 老師告訴我們一個 <span class='tok-err'>忽然</span> 的消息。" data-after="② 老師告訴我們一個 <span class='tok-tu'>突然</span> 的消息。">
+                <div class="fix-sent">② 老師告訴我們一個 <span class="tok-hu">忽然</span> 的消息。</div>
+                <div class="fix-status">點擊檢查 ／ 改錯</div>
+              </div>
+              <div class="fix-card" onclick="toggleFix(this)" data-keep="true" data-after="③ 昨天晚上 <span class='tok-tu'>突然</span> 下起大雨。">
+                <div class="fix-sent">③ 昨天晚上 <span class="tok-tu">突然</span> 下起大雨。</div>
+                <div class="fix-status">點擊檢查 ／ 改錯</div>
+              </div>
+              <div class="fix-card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:rgba(217,119,6,0.35);" onclick="toggleFix(this)" data-keep="true" data-after="⭐ 延伸題：<span class='tok-hu'>忽然</span>（➜ 出現）的問題 ✔">
+                <div class="fix-sent">⭐ 延伸思考：「忽然出現的問題」是對的嗎？</div>
+                <div class="fix-status">點擊揭曉解析</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SCENARIO OUTPUT & 10-POINT RUBRIC -->
+          <div class="lab-panel" id="lp-2">
+            <div class="act3-grid">
+              <div class="scenario-box">
+                <div class="workshop-hero">
+                  <img src="./assets/classroom_diorama.jpg" alt="3D 互動課堂積木情境" />
+                  <span class="workshop-tag">🎬 活動三：狀語述事 ＋「太突然了」表感受</span>
+                </div>
+                <div class="sc-item">
+                  <span class="sc-emoji">⛅</span>
+                  <div>
+                    <h4>情境 A：原本晴天，後來下雨</h4>
+                    <p>「天突然／忽然下雨了」➜「這場雨來得太突然了！」</p>
+                  </div>
+                </div>
+                <div class="sc-item">
+                  <span class="sc-emoji">📱</span>
+                  <div>
+                    <h4>情境 B：朋友臨時通知取消聚會</h4>
+                    <p>「朋友突然／忽然取消聚會」➜「這個消息太突然了！」</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rubric-box">
+                <svg width="175" height="175" viewBox="0 0 180 180">
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#e2e8f0" stroke-width="22" />
+                  <!-- 4/10 = 40% (165.87 of 414.69) Cobalt -->
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#2563eb" stroke-width="22" stroke-dasharray="162 415" stroke-dashoffset="0" transform="rotate(-90 90 90)" />
+                  <!-- 2/10 = 20% Amber -->
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#f59e0b" stroke-width="22" stroke-dasharray="79 415" stroke-dashoffset="-166" transform="rotate(-90 90 90)" />
+                  <!-- 2/10 = 20% Jade -->
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#0d9488" stroke-width="22" stroke-dasharray="79 415" stroke-dashoffset="-249" transform="rotate(-90 90 90)" />
+                  <!-- 2/10 = 20% Indigo -->
+                  <circle cx="90" cy="90" r="66" fill="none" stroke="#6366f1" stroke-width="22" stroke-dasharray="79 415" stroke-dashoffset="-332" transform="rotate(-90 90 90)" />
+                  <text x="90" y="84" text-anchor="middle" font-size="30" font-weight="900" fill="#132238">10 分</text>
+                  <text x="90" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">形成性評量</text>
+                </svg>
+
+                <div class="rubric-legend">
+                  <div class="r-row"><span><i class="r-dot" style="background:#2563eb"></i>句法選擇</span><span>4 分</span></div>
+                  <div class="r-row"><span><i class="r-dot" style="background:#f59e0b"></i>共同語義理解</span><span>2 分</span></div>
+                  <div class="r-row"><span><i class="r-dot" style="background:#0d9488"></i>選詞理由說明</span><span>2 分</span></div>
+                  <div class="r-row"><span><i class="r-dot" style="background:#6366f1"></i>情境自然表達</span><span>2 分</span></div>
+                  <div style="font-size:12px;color:var(--ink-subtle);font-weight:700;margin-top:2px;">
+                    ※ 供課堂即時診斷與回饋，尚未經信效度檢驗，非標準化測驗。
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: CONCLUSION & REFERENCES ==================== -->
+        <section class="slide" data-steps="2" data-title="05 結論、限制與參考文獻">
+          <div class="slide-head">
+            <div class="head-left">
+              <div class="chapter-chip"><span class="dot"></span>05 結論與展望</div>
+              <h2 class="slide-title">從語義記憶走向句法辨析與自然溝通</h2>
+            </div>
+            <div class="slide-num-badge">11 / 11</div>
+          </div>
+
+          <div class="s11-wrap">
+            <div class="s11-pillars">
+              <div class="pillar-card c1">
+                <div class="p-icon">🧩</div>
+                <h3>句法分工一目了然</h3>
+                <p>動詞前狀語通常可互換；「突然」身兼定語、謂語與補語，「忽然」主要作狀語。</p>
+              </div>
+              <div class="pillar-card c2">
+                <div class="p-icon">🌉</div>
+                <h3>母語翻譯是起點非終點</h3>
+                <p>漢越無固定一對一對應，須依整句功能區分 đột nhiên、bỗng nhiên 與 bất ngờ。</p>
+              </div>
+              <div class="pillar-card c3">
+                <div class="p-icon">🪜</div>
+                <h3>三層診斷串接課堂</h3>
+                <p>整合「語義—句法—語境」架構，對應 30 分鐘活動與形成性評量，從錯誤定位困難。</p>
+              </div>
+            </div>
+
+            <div class="s11-bottom reveal" data-step="1">
+              <div class="limit-card">
+                <h4>⚖ 研究限制與未來方向</h4>
+                <ul class="limit-list">
+                  <li><strong>訪談規模：</strong>共 3 位受訪者（越南學習者 1 名），呈現個別經驗，偏誤頻率與普遍性待更多資料驗證。</li>
+                  <li><strong>實證驗證：</strong>對比例句為研究者自編，教學流程尚未實際實施。</li>
+                  <li><strong>後續建議：</strong>結合句子判斷、造句測驗與教學前後測，檢驗實際學習成效。</li>
+                </ul>
+              </div>
+
+              <div class="ref-card">
+                <h4>📚 主要參考文獻</h4>
+                <ul class="ref-list">
+                  <li>門星辰 (2023)。基於語料庫的「突然」、「忽然」偏誤分析。《現代語言學》，11(8)，3250–3257。</li>
+                  <li>陸丙甫 (1992)。從「跳舞」、「必然」的詞性到「忽然」、「突然」的區別。《語言研究》，(1)，12–18。</li>
+                  <li>余江瑤 (2014)。從三個平面看突然、忽然的差異。《北方文學》（中旬），(2)。</li>
+                  <li>呂叔湘（主編）(1999)。《現代漢語八百詞》（增訂本）。商務印書館。</li>
+                  <li>中國社會科學院語言研究所詞典編輯室 (2016)。《現代漢語詞典》（第7版）。商務印書館。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="thanks-ribbon reveal" data-step="2">
+              <span>🙏 感謝聆聽・敬請各位老師與同學指教！</span>
+              <span style="font-size:14.5px;opacity:0.92;">國立臺中教育大學 華語文教學碩士班｜黎氏娥</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING STUDIO HUD DOCK -->
+  <div id="hud-dock">
+    <button class="hud-btn" onclick="prevStep()" title="上一步 (←)">◀</button>
+    <span id="hud-counter">01 / 11</span>
+    <div id="step-pips"></div>
+    <button class="hud-btn" onclick="nextStep()" title="下一步 (→ / Space)">▶</button>
+    <div class="hud-sep"></div>
+    <button class="hud-btn on" id="btn-3d" onclick="toggle3D()" title="切換 3D 運鏡視角 (C)">3D 運鏡</button>
+    <button class="hud-btn" id="btn-ov" onclick="toggleOverview()" title="投影片總覽 (G)">總覽</button>
+    <button class="hud-btn" id="btn-notes" onclick="toggleNotes()" title="講稿備忘 (P)">講稿</button>
+    <button class="hud-btn" onclick="toggleFullscreen()" title="全螢幕 (F)">⛶</button>
+  </div>
+
+  <!-- OVERVIEW MODAL -->
+  <div id="overview-modal" onclick="if(event.target===this)toggleOverview()">
+    <div class="ov-header">
+      <h3 style="font-size:22px;font-weight:900;">📑 投影片快速導覽（點擊任一頁跳轉）</h3>
+      <button class="hud-btn" onclick="toggleOverview()">✕ 關閉 (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ov-grid"></div>
+  </div>
+
+  <!-- PRESENTER NOTES DRAWER (ZH-TW + VI) -->
+  <aside id="notes-drawer">
+    <div class="notes-head">
+      <strong style="font-size:16px;">🎙 講者備忘錄（雙語提示）</strong>
+      <button class="hud-btn" onclick="toggleNotes()">✕</button>
+    </div>
+    <div class="notes-body" id="notes-body"></div>
+  </aside>
+
+  <script>
+    /* =======================================================
+       PRESENTER NOTES DATA (Traditional Chinese + Vietnamese)
+       ======================================================= */
+    const PRESENTER_NOTES = [
+      {
+        zh: '各位老師、同學大家好，我是黎氏娥。今天報告的題目是：越南籍華語學習者「突然」與「忽然」之學習困難與教學建議。畫面上可以看到兩個積木：藍色的「突然」同時是副詞和形容詞，綠色的「忽然」主要作副詞。',
+        vi: 'Mở bài: Chào thầy cô và các bạn. Giới thiệu đề tài về 2 từ cận nghĩa 突然 (xanh dương - đa năng) và 忽然 (xanh ngọc - chuyên phó từ).'
+      },
+      {
+        zh: '用一個生活故事開場：原本晴天，按一下畫面變天下雨！「天突然／忽然下雨了」兩句都自然；但說「這場雨來得太突然了」可以，「太忽然了」不行！這帶出核心問題：如何由翻譯理解走向正確選詞？',
+        vi: 'Slide kể chuyện thời tiết: Bấm Next để trời nắng chuyển sang mưa rơi sống động! Nhấn mạnh: nghĩa gần nhau KHÔNG đồng nghĩa cách dùng giống nhau.'
+      },
+      {
+        zh: '本研究聚焦三個問題：異同分析、漢越對比與訪談困難、以及教學設計；方法上結合文獻（陸丙甫、余江瑤、門星辰）、控制變因的漢越對比，以及三位受訪者訪談。',
+        vi: 'Tóm tắt gọn 3 câu hỏi nghiên cứu (Khác biệt / Tiếng Việt ảnh hưởng thế nào / Dạy ra sao) và 3 phương pháp (Tài liệu + Đối chiếu Hán-Việt + Phỏng vấn 3 người).'
+      },
+      {
+        zh: '先看共同點：當我正在看書、電話突然或忽然響了，兩詞都描述短時間內出乎預期的新事件，在典型動詞前狀語位置通常可互換。教學時建議先肯定共同點。',
+        vi: 'Điểm giống nhau: Trước động từ (Trạng ngữ), cả 2 từ như "anh em sinh đôi", thay cho nhau thoải mái. Nên dạy điểm giống trước.'
+      },
+      {
+        zh: '這是全篇最核心的圖解！用「四格積木」來看：按一步測試「突然」，四格全通關；再按一步測試「忽然」，只有狀語能進去，定語、謂語、補語都會被彈開！最後提醒彩蛋：「忽然出現的問題」是對的，因為「忽然」修飾動詞「出現」。',
+        vi: 'SLIDE ĐINH! Bảng ghép 4 ô 3D: Bước 1 thả 突然 (khớp cả 4/4 ô). Bước 2 thả 忽然 (chỉ khớp ô 1, 3 ô sau bật nảy báo đỏ). Bước 4 bật kính lúp giải thích bẫy 「忽然出現的問題」.'
+      },
+      {
+        zh: '從漢越對比看學習盲點：狀語位置對應 đột nhiên / bỗng nhiên；但一到定語、謂語、補語，越南語往往自然說成 bất ngờ！所以翻譯要看整個句子的功能，不能單詞一對一死背。',
+        vi: 'Cầu dịch Hán-Việt: Khi làm trạng ngữ thì dịch đột nhiên / bỗng nhiên, nhưng khi làm định/vị/bổ ngữ (tính từ) thì tiếng Việt dùng "bất ngờ".'
+      },
+      {
+        zh: '三位受訪者呈現不同策略：臺灣 B2 學習者靠口語／書面區分；越南學習者靠詞義與語感；華語教師則是先帶學生認句子成分。可見學習者需要把語感變成具體步驟。',
+        vi: '3 nhân vật phỏng vấn: Bạn B2 ở Đài Loan phân biệt theo văn nói/viết; bạn học ở VN đoán theo cảm tính; cô giáo dạy nhìn thành phần câu.'
+      },
+      {
+        zh: '因此本文提出「語義—句法—語境」三層立體濾網（可點選三個玻璃層切換）：每層都有對應的診斷問題與教學活動，是可反覆檢查的循環過程。',
+        vi: 'Mô hình 3 tầng kính 3D (có thể click từng tầng): Ngữ nghĩa -> Cú pháp -> Ngữ cảnh. Chẩn đoán học sinh vướng tầng nào thì bù đúng tầng đó.'
+      },
+      {
+        zh: '把分析落實成 30 分鐘課堂流程：先共同點（7分）→ 後差異（11分）→ 再應用（12分）。誠實說明此為建議教學設計，尚未實際實施。',
+        vi: 'Lộ trình 30 phút chia 3 pha rõ ràng (7p + 11p + 12p = 30p). Nhấn mạnh đây là thiết kế đề xuất, chưa triển khai thực nghiệm.'
+      },
+      {
+        zh: '現場可直接在畫面上點選互動！活動一選詞填空（強調第2、4題要說理由）；活動二點擊句子抓錯；活動三情境輸出搭配十分制形成性評量圓環圖。',
+        vi: 'Slide tương tác trực tiếp! Có thể bấm chọn đáp án câu hỏi trắc nghiệm và bấm sửa lỗi trực tiếp trước mặt hội đồng để tăng điểm ấn tượng.'
+      },
+      {
+        zh: '最後總結三大結論，並誠實說明研究限制（訪談人數 3 人、自編例句、教學待前後測驗證）與參考文獻。謝謝各位老師與同學聆聽，敬請指教！',
+        vi: 'Kết luận 3 trụ cột + Nêu rõ giới hạn nghiên cứu (trung thực học thuật rất được giảng viên đánh giá cao) + Tài liệu tham khảo + Cảm ơn!'
+      }
+    ];
+
+    /* =======================================================
+       CORE DECK ENGINE & 3D CAMERA CONTROLLER
+       ======================================================= */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 0;
+    let currentStep = 0;
+    let is3DEnabled = true;
+
+    const cameraRig = document.getElementById('camera-rig');
+    const progressFill = document.getElementById('progress-fill');
+    const hudCounter = document.getElementById('hud-counter');
+    const stepPips = document.getElementById('step-pips');
+
+    // Generate lightweight raindrops inside Slide 2 (only 12 GPU drops)
+    (function buildRain() {
+      const layer = document.getElementById('rain-layer');
+      for (let i = 0; i < 12; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'raindrop';
+        drop.style.left = (48 + (i * 4.2)) + '%';
+        drop.style.top = ((i * 19) % 42) + '%';
+        drop.style.animationDelay = ((i * 0.14) % 1.0).toFixed(2) + 's';
+        drop.style.animationDuration = (0.76 + (i % 3) * 0.14).toFixed(2) + 's';
+        layer.appendChild(drop);
+      }
+    })();
+
+    // Zero-overhead Responsive 16:9 Stage Scaling (only runs on load & resize!)
+    let baseScale = 1;
+
+    function computeScale() {
+      const padW = window.innerWidth < 900 ? 12 : 48;
+      const padH = window.innerHeight < 650 ? 64 : 88;
+      const sx = (window.innerWidth - padW) / 1280;
+      const sy = (window.innerHeight - padH) / 720;
+      baseScale = Math.min(sx, sy, 1.35);
+      cameraRig.style.transform = `scale(${baseScale})`;
+    }
+
+    window.addEventListener('resize', computeScale);
+    computeScale();
+
+    function toggle3D() {
+      is3DEnabled = !is3DEnabled;
+      document.body.classList.toggle('flat-mode', !is3DEnabled);
+      const btn = document.getElementById('btn-3d');
+      btn.classList.toggle('on', is3DEnabled);
+      btn.textContent = is3DEnabled ? '3D 視角' : '2D 平面';
+    }
+
+    /* =======================================================
+       SLIDE NAVIGATION & PER-SLIDE CHOREOGRAPHY
+       ======================================================= */
+    function getMaxSteps(idx) {
+      return parseInt(slides[idx].dataset.steps || '0', 10);
+    }
+
+    function applySlideState() {
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if (i === currentSlide) s.classList.add('active');
+        else if (i < currentSlide) s.classList.add('prev');
+      });
+
+      const active = slides[currentSlide];
+      const maxSteps = getMaxSteps(currentSlide);
+
+      // Standard reveal elements
+      active.querySelectorAll('.reveal').forEach((el) => {
+        const req = parseInt(el.dataset.step || '1', 10);
+        el.classList.toggle('shown', currentStep >= req);
+      });
+
+      // Slide-specific interactive choreography
+      if (currentSlide === 1) syncWeatherSlide(currentStep);
+      if (currentSlide === 4) syncSlotSlide(currentStep);
+      if (currentSlide === 5) syncBridgeSlide(currentStep);
+      if (currentSlide === 6) syncVoicesSlide(currentStep);
+      if (currentSlide === 7) focusLayer(Math.min(Math.max(currentStep, 1), 3));
+      if (currentSlide === 8) syncTimelineSlide(currentStep);
+      if (currentSlide === 9) switchLab(Math.min(currentStep, 2));
+
+      // Progress & HUD
+      const pct = ((currentSlide + 1) / slides.length) * 100;
+      progressFill.style.width = pct + '%';
+      hudCounter.textContent = `${String(currentSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+
+      // Step pips
+      stepPips.innerHTML = '';
+      for (let st = 0; st <= maxSteps; st++) {
+        const pip = document.createElement('span');
+        pip.className = 'pip' + (st === currentStep ? ' curr' : st < currentStep ? ' done' : '');
+        stepPips.appendChild(pip);
+      }
+
+      updateNotesDrawer();
+      updateOverviewActive();
+    }
+
+    function goToSlide(idx, step = 0) {
+      if (idx < 0 || idx >= slides.length) return;
+      currentSlide = idx;
+      currentStep = step;
+      applySlideState();
+    }
+
+    function nextStep() {
+      const maxSteps = getMaxSteps(currentSlide);
+      if (currentStep < maxSteps) {
+        currentStep++;
+        applySlideState();
+      } else if (currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1, 0);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        currentStep--;
+        applySlideState();
+      } else if (currentSlide > 0) {
+        const prevIdx = currentSlide - 1;
+        goToSlide(prevIdx, getMaxSteps(prevIdx));
+      }
+    }
+
+    /* =======================================================
+       SLIDE-SPECIFIC ANIMATIONS & INTERACTIVE WIDGETS
+       ======================================================= */
+    // Slide 2: Weather Transition + Interactive Click Toggle
+    function syncWeatherSlide(step) {
+      const stage = document.getElementById('weather-stage');
+      const pill = document.getElementById('weather-pill');
+      const hint = document.getElementById('weather-cam-hint');
+      const isStorm = step >= 1;
+      stage.classList.toggle('storm', isStorm);
+      pill.textContent = isStorm ? '⛈ 突然／忽然下雨了！' : '☀ 原本晴天';
+      if (hint) hint.textContent = isStorm ? '🎥 3D 運鏡：全景突變（點擊可切換）' : '🎥 3D 運鏡：點擊或按 → 拉遠看突變';
+    }
+
+    function toggleWeatherClick() {
+      const stage = document.getElementById('weather-stage');
+      const nextStorm = !stage.classList.contains('storm');
+      stage.classList.toggle('storm', nextStorm);
+      document.getElementById('weather-pill').textContent = nextStorm ? '⛈ 突然／忽然下雨了！' : '☀ 原本晴天';
+    }
+
+    // Slide 5: 3D Grammar Slot Puzzle
+    const SLOT_DATA = [
+      {
+        tuEx: '他 <span class="tok-tu">突然</span> 站了起來。',
+        huEx: '他 <span class="tok-hu">忽然</span> 站了起來。',
+        tuOk: true, huOk: true,
+        bothEx: '他 突然／忽然 站了起來。'
+      },
+      {
+        tuEx: '一個 <span class="tok-tu">突然</span> 的決定',
+        huEx: '＊一個 <span class="tok-err">忽然</span> 的決定',
+        tuOk: true, huOk: false,
+        bothEx: '一個 突然 的決定'
+      },
+      {
+        tuEx: '這件事太 <span class="tok-tu">突然</span> 了。',
+        huEx: '＊這件事太 <span class="tok-err">忽然</span> 了。',
+        tuOk: true, huOk: false,
+        bothEx: '這件事太 突然 了。'
+      },
+      {
+        tuEx: '事情發生得很 <span class="tok-tu">突然</span>。',
+        huEx: '＊事情發生得很 <span class="tok-err">忽然</span>。',
+        tuOk: true, huOk: false,
+        bothEx: '事情發生得很 突然。'
+      }
+    ];
+
+    function syncSlotSlide(step) {
+      if (step === 0) setSlotMode('empty');
+      else if (step === 1) setSlotMode('tu');
+      else if (step === 2) setSlotMode('hu');
+      else setSlotMode('both');
+    }
+
+    function setSlotMode(mode) {
+      ['empty', 'tu', 'hu', 'both'].forEach((m) => {
+        document.getElementById('m-' + m).classList.toggle('active', m === mode);
+      });
+
+      const cards = document.querySelectorAll('#slot-board .slot-card');
+      cards.forEach((card, i) => {
+        const d = SLOT_DATA[i];
+        const sock = document.getElementById('sock-' + i);
+        const ex = document.getElementById('ex-' + i);
+        const verd = document.getElementById('verd-' + i);
+
+        card.classList.remove('state-ok-tu', 'state-ok-hu', 'state-reject');
+
+        if (mode === 'empty') {
+          sock.innerHTML = '<span style="font-size:13.5px;font-weight:700;color:#94a3b8;">等待積木嵌入⋯</span>';
+          ex.innerHTML = ['他 ___ 站了起來。', '一個 ___ 的決定', '這件事太 ___ 了。', '事情發生得很 ___。'][i];
+          verd.textContent = '點擊上方或按 → 測試';
+          verd.style.color = 'var(--ink-subtle)';
+        } else if (mode === 'tu') {
+          sock.innerHTML = `<div class="mini-block tu">突然 ✓</div>`;
+          setTimeout(() => {
+            const b = sock.querySelector('.mini-block');
+            if (b) b.classList.add('in');
+          }, 60 + i * 95);
+          card.classList.add('state-ok-tu');
+          ex.innerHTML = d.tuEx;
+          verd.textContent = '✔ 完全契合';
+          verd.style.color = 'var(--turan-deep)';
+        } else if (mode === 'hu') {
+          if (d.huOk) {
+            sock.innerHTML = `<div class="mini-block hu">忽然 ✓</div>`;
+            setTimeout(() => {
+              const b = sock.querySelector('.mini-block');
+              if (b) b.classList.add('in');
+            }, 60);
+            card.classList.add('state-ok-hu');
+            verd.textContent = '✔ 可修飾動作';
+            verd.style.color = 'var(--huran-deep)';
+          } else {
+            sock.innerHTML = `<div class="mini-block hu-fail">忽然 ✕</div>`;
+            card.classList.add('state-reject');
+            verd.textContent = '✕ 不符合一般習慣';
+            verd.style.color = 'var(--err)';
+          }
+          ex.innerHTML = d.huEx;
+        } else if (mode === 'both') {
+          sock.innerHTML = `
+            <div class="slot-dual">
+              <span class="dual-chip tu-ok">突然 ✓</span>
+              <span class="dual-chip ${d.huOk ? 'hu-ok' : 'hu-no'}">忽然 ${d.huOk ? '✓' : '✕'}</span>
+            </div>`;
+          card.classList.add(d.huOk ? 'state-ok-hu' : 'state-ok-tu');
+          ex.innerHTML = d.bothEx;
+          verd.textContent = d.huOk ? '雙詞可互換' : '僅宜用「突然」';
+          verd.style.color = d.huOk ? 'var(--ok)' : 'var(--turan-deep)';
+        }
+      });
+    }
+
+    // Slide 6: Vietnamese Bridge Splines + Luminous Beads
+    function syncBridgeSlide(step) {
+      const showAdj = step >= 1;
+      document.querySelectorAll('.vi-path').forEach((p) => p.classList.toggle('drawn', showAdj));
+      document.getElementById('bridge-badge').style.opacity = showAdj ? '1' : '0';
+      const beads = document.getElementById('vi-beads');
+      if (beads) beads.style.opacity = showAdj ? '1' : '0';
+      ['vi-r1', 'vi-r2', 'vi-r3'].forEach((id) => {
+        document.getElementById(id).classList.toggle('vi-amber', showAdj);
+      });
+    }
+
+    // Slide 7: 3 Voices Highlight
+    function syncVoicesSlide(step) {
+      [1, 2, 3].forEach((n) => {
+        document.getElementById('vc-' + n).classList.toggle('lit', step === n);
+      });
+    }
+
+    // Slide 8: 3D Isometric Glass Layers
+    function focusLayer(n) {
+      [1, 2, 3].forEach((k) => {
+        document.getElementById('iso-' + k).classList.toggle('active-layer', k === n);
+        document.getElementById('ld-' + k).classList.toggle('active-layer', k === n);
+      });
+    }
+
+    // Slide 9: 30-Minute Lesson Flow
+    function syncTimelineSlide(step) {
+      [1, 2, 3].forEach((p) => {
+        document.getElementById('ph-' + p).classList.toggle('lit', step >= p);
+      });
+      document.querySelectorAll('.t-row').forEach((row) => {
+        const p = parseInt(row.dataset.phase, 10);
+        row.classList.toggle('lit', step >= p);
+      });
+    }
+
+    // Slide 10: Interactive Practice Lab
+    function switchLab(idx) {
+      [0, 1, 2].forEach((k) => {
+        document.getElementById('lt-' + k).classList.toggle('active', k === idx);
+        document.getElementById('lp-' + k).classList.toggle('active', k === idx);
+      });
+    }
+
+    function checkQ(btn, choice) {
+      const card = btn.closest('.q-card');
+      const ans = card.dataset.ans;
+      const blank = card.querySelector('.q-blank');
+      const reason = card.querySelector('.q-reason');
+
+      card.querySelectorAll('.opt-btn').forEach((b) => b.classList.remove('correct', 'wrong'));
+
+      if (choice === ans) {
+        btn.classList.add('correct');
+        card.classList.add('solved');
+        blank.textContent = card.dataset.display;
+        reason.textContent = card.dataset.reason;
+      } else {
+        btn.classList.add('wrong');
+        reason.style.color = 'var(--err)';
+        reason.textContent = '再想想看空格修飾的是動作還是名詞／程度副詞？';
+        setTimeout(() => { reason.style.color = 'var(--ok)'; }, 1800);
+      }
+    }
+
+    function revealAllQuiz() {
+      document.querySelectorAll('#lp-0 .q-card').forEach((card) => {
+        const ans = card.dataset.ans;
+        card.classList.add('solved');
+        card.querySelector('.q-blank').textContent = card.dataset.display;
+        const r = card.querySelector('.q-reason');
+        r.style.color = 'var(--ok)';
+        r.textContent = card.dataset.reason;
+        card.querySelectorAll('.opt-btn').forEach((b) => {
+          b.classList.remove('wrong');
+          if ((ans === 'tu' && b.textContent.includes('只能')) || (ans === 'both' && b.textContent.includes('皆可'))) {
+            b.classList.add('correct');
+          }
+        });
+      });
+    }
+
+    function toggleFix(card) {
+      const isFixed = card.classList.toggle('fixed');
+      const sent = card.querySelector('.fix-sent');
+      const status = card.querySelector('.fix-status');
+      if (isFixed) {
+        sent.innerHTML = card.dataset.after;
+        status.textContent = card.dataset.keep ? '✔ 本身正確，無須修改！' : '✔ 已修正為「突然」';
+      } else {
+        if (card.dataset.before) sent.innerHTML = card.dataset.before.replace('tok-err', 'tok-hu');
+        status.textContent = '點擊檢查 ／ 改錯';
+      }
+    }
+
+    /* =======================================================
+       OVERVIEW MODAL & PRESENTER NOTES
+       ======================================================= */
+    const ovGrid = document.getElementById('ov-grid');
+    slides.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'ov-card';
+      card.innerHTML = `<div class="ov-num">SLIDE ${String(i + 1).padStart(2, '0')}</div><div class="ov-title">${s.dataset.title}</div>`;
+      card.onclick = () => {
+        toggleOverview();
+        goToSlide(i, 0);
+      };
+      ovGrid.appendChild(card);
+    });
+
+    function updateOverviewActive() {
+      ovGrid.querySelectorAll('.ov-card').forEach((c, i) => {
+        c.classList.toggle('current', i === currentSlide);
+      });
+    }
+
+    function toggleOverview() {
+      document.getElementById('overview-modal').classList.toggle('open');
+      document.getElementById('btn-ov').classList.toggle('on', document.getElementById('overview-modal').classList.contains('open'));
+    }
+
+    function toggleNotes() {
+      const d = document.getElementById('notes-drawer');
+      d.classList.toggle('open');
+      document.getElementById('btn-notes').classList.toggle('on', d.classList.contains('open'));
+    }
+
+    function updateNotesDrawer() {
+      const n = PRESENTER_NOTES[currentSlide] || { zh: '', vi: '' };
+      document.getElementById('notes-body').innerHTML = `
+        <div class="note-block">
+          <div class="note-lang">🇹🇼 繁體中文口語建議（第 ${currentSlide + 1} 頁）</div>
+          <div>${n.zh}</div>
+        </div>
+        <div class="note-block">
+          <div class="note-lang">🇻🇳 GỢI Ý THUYẾT TRÌNH (TIẾNG VIỆT)</div>
+          <div>${n.vi}</div>
+        </div>
+      `;
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+
+    /* =======================================================
+       KEYBOARD & TOUCH SUPPORT
+       ======================================================= */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        nextStep();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        prevStep();
+      } else if (e.key === 'g' || e.key === 'G') {
+        toggleOverview();
+      } else if (e.key === 'p' || e.key === 'P') {
+        toggleNotes();
+      } else if (e.key === 'c' || e.key === 'C') {
+        toggle3D();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        document.getElementById('overview-modal').classList.remove('open');
+        document.getElementById('notes-drawer').classList.remove('open');
+        document.getElementById('btn-ov').classList.remove('on');
+        document.getElementById('btn-notes').classList.remove('on');
+      } else if (e.key === 'Home') {
+        goToSlide(0, 0);
+      } else if (e.key === 'End') {
+        goToSlide(slides.length - 1, getMaxSteps(slides.length - 1));
+      }
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx < -48) nextStep();
+      else if (dx > 48) prevStep();
+    }, { passive: true });
+
+    // Initialize Deck
+    applySlideState();
+  </script>
+</body>
+</html>
